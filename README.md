@@ -1,44 +1,48 @@
-# student-course-management-frontend
+# Student Course Management System — Frontend
 
-This template should help get you started developing with Vue 3 in Vite.
+A **Vue 3** single-page application for managing students, courses, and course enrollments, built with Vite and Vue Router.
 
-## Recommended IDE Setup
+This is the frontend half of a two-part project. It consumes a Laravel REST API from a separate repository: [student-course-management (backend)](https://github.com/ShitandiEphy/student-course-management).
 
-[VS Code](https://code.visualstudio.com/) + [Vue (Official)](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
+## Tech Stack
 
-## Recommended Browser Setup
+- Vue 3 (Composition API, `<script setup>`)
+- Vue Router
+- Axios
+- Vite
 
-- Chromium-based browsers (Chrome, Edge, Brave, etc.):
-  - [Vue.js devtools](https://chromewebstore.google.com/detail/vuejs-devtools/nhdogjmejiglipccpnnnanhbledajbpd)
-  - [Turn on Custom Object Formatter in Chrome DevTools](http://bit.ly/object-formatters)
-- Firefox:
-  - [Vue.js devtools](https://addons.mozilla.org/en-US/firefox/addon/vue-js-devtools/)
-  - [Turn on Custom Object Formatter in Firefox DevTools](https://fxdx.dev/firefox-devtools-custom-object-formatters/)
+## Pages
 
-## Customize configuration
+- **Dashboard** — total students, courses, and enrollments at a glance
+- **Students** — searchable, paginated table with create, view, edit, and delete
+- **Courses** — create, edit, delete, and list courses
+- **Enrollments** — enroll a student in a course via dropdowns, view and remove enrollments
 
-See [Vite Configuration Reference](https://vite.dev/config/).
+## Setup
 
-## Project Setup
+### Prerequisites
+- Node.js 18+
+- The [backend API](https://github.com/ShitandiEphy/student-course-management) running locally on `http://127.0.0.1:8000`
 
-```sh
+### Installation
+
+```bash
+git clone https://github.com/ShitandiEphy/student-course-management-frontend.git
+cd student-course-management-frontend
 npm install
 ```
 
-### Compile and Hot-Reload for Development
+### Run the dev server
 
-```sh
+```bash
 npm run dev
 ```
 
-### Compile and Minify for Production
+App will be available at `http://localhost:5173`.
 
-```sh
-npm run build
-```
+## Running the Full Project
 
-### Lint with [ESLint](https://eslint.org/)
+This frontend expects the backend API to be running at `http://127.0.0.1:8000/api` (configured in `src/api/client.js`). Make sure both projects are running simultaneously:
 
-```sh
-npm run lint
-```
+1. Backend: `php artisan serve` (in the [backend repo](https://github.com/ShitandiEphy/student-course-management))
+2. Frontend: `npm run dev` (this repo)
